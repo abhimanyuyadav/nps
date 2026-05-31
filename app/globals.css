@@ -1956,6 +1956,38 @@
     padding-right: var(--space-md);
   }
 
+  /* Top bar: keep one row, let the brand shrink and tighten the nav */
+  .topbar__inner {
+    gap: var(--space-xs);
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brand__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--text-sm);
+  }
+
+  .topbar__nav {
+    flex: 0 0 auto;
+    gap: var(--space-2xs);
+  }
+
+  /* The username chip is non-essential on small screens */
+  .topbar__nav .session-chip {
+    display: none;
+  }
+
+  .topbar__nav .btn {
+    padding: 0 var(--space-sm);
+    min-height: 2.25rem;
+    font-size: var(--text-xs);
+  }
+
   .chat__feed,
   .composer,
   .chat__head {

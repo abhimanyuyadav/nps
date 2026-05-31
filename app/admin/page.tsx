@@ -304,7 +304,8 @@ export default function AdminPage() {
           </div>
         </main>
         <footer className="foot">
-          NPS Assistant Admin · Nepal Police School, Garuda-8, Rautahat
+          <span>NPS Assistant Admin · Nepal Police School, Garuda-8, Rautahat</span>
+          <span className="foot-credit">Created By Abhimanyu Yadav</span>
         </footer>
       </div>
     );

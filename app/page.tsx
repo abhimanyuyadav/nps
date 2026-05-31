@@ -511,8 +511,11 @@ export default function HomePage() {
       </main>
 
       <footer className="foot">
-        NPS Assistant · Nepal Police School, Garuda-8, Rautahat ·
-        npsrautahat.edu.np
+        <span>
+          NPS Assistant · Nepal Police School, Garuda-8, Rautahat ·
+          npsrautahat.edu.np
+        </span>
+        <span className="foot-credit">Created By Abhimanyu Yadav</span>
       </footer>
     </div>
   );

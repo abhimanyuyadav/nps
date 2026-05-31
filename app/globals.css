@@ -1815,6 +1815,15 @@
     text-align: center;
     font-size: var(--text-xs);
     color: oklch(var(--color-muted));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3xs);
+  }
+
+  .foot-credit {
+    font-weight: 600;
+    color: oklch(var(--color-ink-2));
   }
 
   .spinner {

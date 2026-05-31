@@ -1541,6 +1541,19 @@
     gap: var(--space-md);
   }
 
+  .security-wrap {
+    max-width: 28rem;
+  }
+
+  .security-card {
+    gap: var(--space-md);
+  }
+
+  .security-card .btn {
+    align-self: flex-start;
+    margin-top: var(--space-2xs);
+  }
+
   /* ---------- Stats ---------- */
   .stat-grid {
     display: grid;

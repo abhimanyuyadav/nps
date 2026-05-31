@@ -324,7 +324,8 @@ type TabKey =
   | "context"
   | "contacts"
   | "announcements"
-  | "faqs";
+  | "faqs"
+  | "security";
 
 const TABS: { key: TabKey; label: string; icon: string; desc: string }[] = [
   {
@@ -356,6 +357,12 @@ const TABS: { key: TabKey; label: string; icon: string; desc: string }[] = [
     label: "FAQs",
     icon: "?",
     desc: "Question and answer pairs the assistant answers word-for-word.",
+  },
+  {
+    key: "security",
+    label: "Security",
+    icon: "🔒",
+    desc: "Change your admin account password.",
   },
 ];
 
@@ -949,6 +956,8 @@ function Dashboard({
                 )}
               </div>
             ) : null}
+
+            {tab === "security" ? <SecurityPanel token={token} /> : null}
           </div>
         </main>
       </div>
@@ -1138,6 +1147,155 @@ function Dashboard({
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+function SecurityPanel({ token }: { token: string }) {
+  const changePassword = useMutation(api.auth.change_password);
+
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">(
+    "idle",
+  );
+  const [error, setError] = useState<string | null>(null);
+
+  const reset = () => {
+    setCurrent("");
+    setNext("");
+    setConfirm("");
+  };
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (status === "saving") return;
+
+    setError(null);
+    if (next !== confirm) {
+      setError("New password and confirmation do not match.");
+      setStatus("error");
+      return;
+    }
+    if (next.length < 6) {
+      setError("New password must be at least 6 characters.");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("saving");
+    try {
+      await changePassword({
+        token,
+        current_password: current,
+        new_password: next,
+      });
+      reset();
+      setStatus("saved");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not change password.",
+      );
+      setStatus("error");
+    }
+  };
+
+  return (
+    <div className="security-wrap">
+      <form className="card security-card" onSubmit={handleSubmit}>
+        <p className="card-note">
+          Update the password for your admin account. You&apos;ll need your
+          current password to confirm. After changing it, any other active
+          admin sessions will be signed out.
+        </p>
+
+        <div className="field-group">
+          <label htmlFor="sec-current" className="field-label">
+            Current password
+          </label>
+          <input
+            id="sec-current"
+            type="password"
+            className="field"
+            value={current}
+            autoComplete="current-password"
+            onChange={(e) => {
+              setCurrent(e.target.value);
+              if (status !== "idle") setStatus("idle");
+            }}
+            placeholder="••••••••"
+          />
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="sec-new" className="field-label">
+            New password
+          </label>
+          <input
+            id="sec-new"
+            type="password"
+            className="field"
+            value={next}
+            autoComplete="new-password"
+            onChange={(e) => {
+              setNext(e.target.value);
+              if (status !== "idle") setStatus("idle");
+            }}
+            placeholder="At least 6 characters"
+          />
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="sec-confirm" className="field-label">
+            Confirm new password
+          </label>
+          <input
+            id="sec-confirm"
+            type="password"
+            className="field"
+            value={confirm}
+            autoComplete="new-password"
+            onChange={(e) => {
+              setConfirm(e.target.value);
+              if (status !== "idle") setStatus("idle");
+            }}
+            placeholder="Re-enter new password"
+          />
+        </div>
+
+        {error ? <p className="field-error">{error}</p> : null}
+        {status === "saved" ? (
+          <p className="save-note">✓ Password changed successfully</p>
+        ) : null}
+
+        <button
+          type="submit"
+          className="btn btn-primary"
+          data-state={
+            status === "saving"
+              ? "loading"
+              : status === "saved"
+                ? "success"
+                : status === "error"
+                  ? "error"
+                  : undefined
+          }
+          disabled={
+            status === "saving" ||
+            current.length === 0 ||
+            next.length === 0 ||
+            confirm.length === 0
+          }
+        >
+          <span>
+            {status === "saving" ? "Updating…" : "Update password"}
+          </span>
+          {status === "saving" ? (
+            <span className="spinner" aria-hidden="true" />
+          ) : null}
+        </button>
+      </form>
     </div>
   );
 }

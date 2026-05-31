@@ -76,6 +76,66 @@ export const login = mutation({
   },
 });
 
+export const change_password = mutation({
+  args: {
+    token: v.string(),
+    current_password: v.string(),
+    new_password: v.string(),
+  },
+  returns: v.object({ ok: v.boolean() }),
+  handler: async (ctx, args) => {
+    // 1. Require a valid, unexpired session.
+    const session = await ctx.db
+      .query("admin_sessions")
+      .withIndex("by_token", (q) => q.eq("token", args.token))
+      .first();
+    if (!session || session.expires_at < Date.now()) {
+      throw new Error("Your session has expired. Please log in again.");
+    }
+
+    // 2. Look up the signed-in user.
+    const user = await ctx.db
+      .query("admin_users")
+      .withIndex("by_username", (q) => q.eq("username", session.username))
+      .first();
+    if (!user) {
+      throw new Error("Account not found.");
+    }
+
+    // 3. Verify the current password.
+    const currentHash = await hashPassword(args.current_password);
+    if (currentHash !== user.password_hash) {
+      throw new Error("Current password is incorrect.");
+    }
+
+    // 4. Validate the new password.
+    if (args.new_password.length < 6) {
+      throw new Error("New password must be at least 6 characters.");
+    }
+    if (args.new_password === args.current_password) {
+      throw new Error("New password must be different from the current one.");
+    }
+
+    // 5. Update the stored hash.
+    await ctx.db.patch(user._id, {
+      password_hash: await hashPassword(args.new_password),
+    });
+
+    // 6. Invalidate all OTHER sessions for safety; keep the current one.
+    const sessions = await ctx.db
+      .query("admin_sessions")
+      .withIndex("by_token")
+      .collect();
+    for (const s of sessions) {
+      if (s.token !== args.token) {
+        await ctx.db.delete(s._id);
+      }
+    }
+
+    return { ok: true };
+  },
+});
+
 export const verify_session = query({
   args: { token: v.string() },
   returns: v.object({

@@ -1,0 +1,98 @@
+:root {
+  --font-display: var(--font-display-face);
+  --font-body: var(--font-body-face);
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* --- Corporate blue-gray palette (light) ---
+   * Values are the inner components of oklch(L C H) so Tailwind can
+   * compose them as oklch(var(--token) / <alpha-value>).
+   */
+  --color-paper: 98.4% 0.004 250;       /* page background */
+  --color-paper-2: 96.6% 0.008 250;     /* slate-50/100 */
+  --color-paper-3: 93.5% 0.011 250;     /* slate-200 wash */
+  --color-surface: 100% 0 0;            /* pure white cards */
+  --color-surface-2: 97.4% 0.006 250;   /* inset surfaces */
+
+  --color-rule: 91% 0.012 250;          /* hairline borders (slate-200) */
+  --color-rule-2: 85% 0.016 252;        /* stronger borders (slate-300) */
+
+  --color-ink: 24% 0.032 257;           /* primary text (slate-800/900) */
+  --color-ink-2: 34% 0.03 257;          /* secondary text */
+  --color-muted: 52% 0.026 256;         /* slate-500 */
+  --color-muted-2: 66% 0.02 255;        /* slate-400 */
+
+  --color-accent: 57% 0.18 256;         /* blue-500/600 primary */
+  --color-accent-strong: 49% 0.2 258;   /* blue-600/700 hover */
+  --color-accent-soft: 95.5% 0.03 252;  /* blue-50 tint */
+  --color-accent-ink: 99% 0.005 250;    /* text on accent */
+
+  --color-navy: 30% 0.055 258;          /* deep brand */
+  --color-navy-2: 24% 0.05 258;
+
+  --color-focus: 57% 0.18 256;
+  --color-success: 58% 0.13 155;
+  --color-success-soft: 95% 0.04 155;
+  --color-warning: 70% 0.16 70;
+  --color-error: 58% 0.2 25;
+  --color-error-soft: 96% 0.03 25;
+
+  /* Layered, blue-tinted shadows for depth */
+  --shadow-xs: 0 1px 2px oklch(40% 0.05 256 / 0.06);
+  --shadow-soft: 0 1px 2px oklch(40% 0.05 256 / 0.05),
+    0 10px 24px -14px oklch(40% 0.06 256 / 0.22);
+  --shadow-card: 0 1px 3px oklch(40% 0.05 256 / 0.06),
+    0 14px 32px -18px oklch(40% 0.07 256 / 0.28);
+  --shadow-pop: 0 2px 6px oklch(40% 0.05 256 / 0.08),
+    0 24px 48px -20px oklch(40% 0.08 256 / 0.34);
+  --shadow-accent: 0 8px 20px -8px oklch(57% 0.18 256 / 0.5);
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  --text-xs: 0.72rem;
+  --text-sm: 0.85rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 2.875rem;
+  --text-4xl: 3.5rem;
+  --text-display: clamp(2.5rem, 4vw + 1rem, 4rem);
+  --text-display-s: clamp(1.875rem, 2.4vw + 1rem, 2.75rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --rule-hair: 1px;
+  --rule-regular: 2px;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-pill: 999px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
